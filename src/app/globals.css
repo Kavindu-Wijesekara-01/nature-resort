@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* Design tokens. Obsidian, warm ivory, and a muted bronze/gold accent. */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-dancing), cursive;
+
+  --color-ivory: #f7f3ec;
+  --color-surface: #fffdf9;
+  --color-sand: #efe9dd;
+  --color-champagne: #ebe3d3;
+  --color-line: #ddd5c5;
+  --color-ink: #16150f;
+  --color-muted: #6a655a;
+  --color-charcoal: #1c1b19;
+  --color-obsidian: #0f0f0e;
+  --color-bronze: #82633a;
+  --color-gold: #c4a46c;
+  --color-alert: #8a3b2a;
+
+  --shadow-soft: 0 1px 2px rgb(15 15 14 / 0.04), 0 14px 34px -18px rgb(15 15 14 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(15 15 14 / 0.06), 0 28px 56px -24px rgb(15 15 14 / 0.4);
+
+  --container-page: 80rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Cormorant defaults to old-style figures; statistics and prices need lining numerals. */
+  h1,
+  h2,
+  h3,
+  [class*="font-display"] {
+    font-variant-numeric: lining-nums;
+  }
+
+  ::selection {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.5;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-bronze before:h-px before:w-8 before:bg-current before:content-[''];
+  }
+
+  .h1 {
+    @apply font-display text-[clamp(2.6rem,6vw,4.75rem)] font-medium leading-[1];
+  }
+
+  .h2 {
+    @apply font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.06];
+  }
+
+  .lead {
+    @apply text-base leading-relaxed text-muted sm:text-[1.0625rem];
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-line bg-surface px-3.5 py-3 text-sm text-ink transition-colors placeholder:text-muted/60 hover:border-ink/30 focus:border-charcoal focus:outline-none focus:ring-1 focus:ring-charcoal;
+  }
+
+  /* Glass variant used over photography. */
+  .field-glass {
+    @apply w-full rounded-sm border border-ivory/25 bg-ivory/10 px-3.5 py-3 text-sm text-ivory transition-colors hover:border-ivory/50 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
+    color-scheme: dark;
+  }
+  .field-glass option {
+    color: var(--color-ink);
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+
+  .card {
+    @apply rounded-sm border border-line bg-surface;
+  }
+
+  .link {
+    @apply underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+}
+
+/* Motion: slow and purposeful. Reduced-motion users get none (see base layer). */
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-kenburns {
+    animation: kenburns 10s ease-out forwards;
+  }
+  .animate-reveal {
+    animation: reveal 0.7s ease-out both;
+  }
+}
